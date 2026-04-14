@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universidad U-Tech México</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&amp;family=Rajdhani:wght@300;400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        dark: '#1a1a1a',
+        surface: '#2d2d2d',
+        card: '#3a3a3a',
+        accent: '#6b7280',
+        accentDim: '#4b5563',
+        grayText: '#9ca3af',
+        lightText: '#e5e7eb',
+      }
+    }
+  }
+}
+</script>
+  <style>
+html, body { height: 100%; margin: 0; }
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: #0a0a0f;
+  color: #c8c8d8;
+}
+
+.font-orbitron { font-family: 'Orbitron', sans-serif; }
+.font-mono { font-family: 'Space Mono', monospace; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: #00d4ff33; border-radius: 3px; }
+
+/* Grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(107,114,128,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(107,114,128,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glow effects */
+.glow-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #6b7280, transparent);
+}
+
+.glow-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #6b7280;
+  box-shadow: 0 0 10px #6b728055, 0 0 20px #6b728088;
+}
+
+/* Accordion */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.accordion-content.open {
+  max-height: 3000px;
+}
+
+.accordion-trigger:hover .acc-icon {
+  color: #00d4ff;
+}
+
+.acc-chevron {
+  transition: transform 0.3s ease;
+}
+.acc-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* Tech card */
+.tech-card {
+  border: 1px solid #ffffff08;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.tech-card:hover {
+  border-color: #6b728033;
+  box-shadow: 0 0 30px #6b728011;
+  transform: translateY(-2px);
+}
+
+/* Scan line animation */
+@keyframes scanline {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+.scanline::after {
+  content: '';
+  position: absolute;
+  left: 0; width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, #6b728033, transparent);
+  animation: scanline 4s linear infinite;
+}
+
+/* Pulse */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px #6b728044; }
+  50% { box-shadow: 0 0 20px #6b728088; }
+}
+.pulse-border {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Nav */
+.nav-link {
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: #6b7280;
+  transition: width 0.3s;
+}
+.nav-link:hover::after { width: 100%; }
+.nav-link:hover { color: #6b7280; }
+
+/* Mobile menu */
+.mobile-menu {
+  transform: translateX(100%);
+  transition: transform 0.4s ease;
+  z-index: 60;
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+/* Fade in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* Hero typing */
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+.cursor-blink {
+  border-right: 2px solid #6b7280;
+  animation: blink 1s step-end infinite;
+  padding-right: 4px;
+}
+
+/* Logo placeholder */
+.logo-space {
+  width: 60px; height: 60px;
+  border: 2px solid #6b7280;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1a1a1a, #3a3a3a);
+  position: relative;
+  overflow: hidden;
+}
+.logo-space::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #6b728033;
+  border-radius: 9px;
+}
+
+/* Hero logo */
+.hero-logo {
+  width: 100px; height: 100px;
+  border: 3px solid #6b7280;
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1a1a1a, #3a3a3a);
+  position: relative;
+}
+.hero-logo::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #6b728044;
+  border-radius: 15px;
+}
+
+/* Giant logo */
+.giant-logo {
+  width: 180px; height: 180px;
+  border: 4px solid #6b7280;
+  border-radius: 30px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #3a3a3a, #1a1a1a);
+  position: relative;
+  margin: 0 auto 20px;
+  animation: logoFloat 6s ease-in-out infinite, logoPulse 4s ease-in-out infinite;
+}
+.giant-logo::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px solid #6b728066;
+  border-radius: 24px;
+}
+.giant-logo::after {
+  content: '';
+  position: absolute;
+  inset: 15px;
+  border: 1px dashed #6b728033;
+  border-radius: 18px;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes logoPulse {
+  0%, 100% { box-shadow: 0 0 20px #6b728044, inset 0 0 20px #6b728011; }
+  50% { box-shadow: 0 0 40px #6b728066, inset 0 0 30px #6b728022; }
+}
+
+/* Icon pulse */
+@keyframes iconPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); }
+}
+
+.icon-pulse {
+  animation: iconPulse 2s ease-in-out infinite;
+}
+
+/* Section number */
+.section-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #6b7280;
+  opacity: 0.6;
+}
+
+/* Stat card */
+.stat-glow {
+  background: linear-gradient(135deg, #3a3a3a, #2d2d2d);
+  border: 1px solid #6b728022;
+}
+/* APPLE SCROLL ANIMATION */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px) scale(0.98);
+  transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Variaciones */
+.reveal-left {
+  transform: translateX(-80px);
+}
+.reveal-right {
+  transform: translateX(80px);
+}
+
+.reveal-left.active,
+.reveal-right.active {
+  transform: translateX(0);
+}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <script>
+const reveals = document.querySelectorAll(".reveal");
+
+function revealOnScroll() {
+  const windowHeight = window.innerHeight;
+
+  reveals.forEach(el => {
+    const elementTop = el.getBoundingClientRect().top;
+    const visiblePoint = 100;
+
+    if (elementTop < windowHeight - visiblePoint) {
+      el.classList.add("active");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
+</script>
+ <body class="h-full">
+  <div id="app-wrapper" class="w-full h-full overflow-auto grid-bg relative scanline">
+   <!-- NAVBAR -->
+   <nav id="navbar" class="fixed top-0 left-0 w-full z-50 bg-dark/90 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+       <div class="logo-space pulse-border overflow-hidden">
+  <img 
+    src="logo.jpeg" 
+    alt="Logo U-TECH"
+    class="w-full h-full object-cover"
+  >
+</div>
+       <div class="hidden sm:block">
+        <span id="nav-title" class="font-orbitron text-sm font-bold text-white tracking-wider">U-TECH</span> <span class="text-grayText text-xs block font-mono" style="font-size:9px;letter-spacing:2px">MÉXICO</span>
+       </div>
+      </div>
+      <div class="hidden lg:flex items-center gap-6">
+       <a href="#inicio" class="nav-link text-lightText text-sm font-medium">Inicio</a> <a href="#universidad" class="nav-link text-lightText text-sm font-medium">Universidad</a> <a href="#programa" class="nav-link text-lightText text-sm font-medium">Programa ISC</a> <a href="#mapa" class="nav-link text-lightText text-sm font-medium">Mapa Curricular</a> <a href="#campo" class="nav-link text-lightText text-sm font-medium">Campo Laboral</a> <a href="#convocatoria" class="nav-link text-lightText text-sm font-medium">Convocatoria</a> <a href="#contacto" class="nav-link text-lightText text-sm font-medium">Contacto</a>
+      </div>
+     <button id="hamburger" class="lg:hidden text-white p-2 z-50">
+  ☰
+</button>
+    </div>
+    </div>
+   </nav><!-- MOBILE MENU -->
+   <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-64 sm:w-72 h-full bg-surface">
+    <div class="flex items-center justify-between p-4 border-b border-white/5">
+     <span class="font-orbitron text-accent text-sm font-bold">MENÚ</span> <button id="close-menu" class="text-lightText p-1" aria-label="Cerrar menú"> <i data-lucide="x" style="width:24px;height:24px"></i> </button>
+    </div>
+    <div class="flex flex-col p-4 gap-1">
+     <a href="#inicio" class="mobile-nav-link text-lightText py-3 px-3 rounded-lg hover:bg-card hover:text-accent transition-colors text-sm font-medium">Inicio</a> <a href="#universidad" class="mobile-nav-link text-lightText py-3 px-3 rounded-lg hover:bg-card hover:text-accent transition-colors text-sm font-medium">Universidad</a> <a href="#programa" class="mobile-nav-link text-lightText py-3 px-3 rounded-lg hover:bg-card hover:text-accent transition-colors text-sm font-medium">Programa ISC</a> <a href="#mapa" class="mobile-nav-link text-lightText py-3 px-3 rounded-lg hover:bg-card hover:text-accent transition-colors text-sm font-medium">Mapa Curricular</a> <a href="#campo" class="mobile-nav-link text-lightText py-3 px-3 rounded-lg hover:bg-card hover:text-accent transition-colors text-sm font-medium">Campo Laboral</a> <a href="#convocatoria" class="mobile-nav-link text-lightText py-3 px-3 rounded-lg hover:bg-card hover:text-accent transition-colors text-sm font-medium">Convocatoria</a> <a href="#contacto" class="mobile-nav-link text-lightText py-3 px-3 rounded-lg hover:bg-card hover:text-accent transition-colors text-sm font-medium">Contacto</a>
+    </div>
+   </div>
+   <div id="menu-overlay" class="fixed inset-0 bg-black/60 z-40 hidden"></div><!-- HERO -->
+   <section id="inicio" class="relative pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center"><!-- Giant Logo -->
+     <div class="giant-logo mb-2">
+      <div class="relative z-10 flex flex-col items-center justify-center">
+   <img 
+  src="logo.jpeg"
+  style=" 
+    border-radius: 10%;
+    width: 95%;
+    height: 95%;
+
+
+  "
+/>
+      </div>
+     </div>
+     <p class="text-accent/60 font-mono text-xs tracking-widest mb-4">// BIENVENIDO A U-TECH</p>
+     <h1 id="hero-title" class="font-orbitron text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-4">UNIVERSIDAD<br><span class="text-accent">U-TECH MÉXICO</span></h1>
+     <p id="hero-sub" class="text-lg sm:text-xl text-grayText mb-2 font-medium">Ingeniería en Sistemas Computacionales</p>
+     <p class="font-mono text-xs text-accent/50 mb-8 cursor-blink inline-block">// Formando el futuro tecnológico de México</p>
+     <div class="flex flex-wrap justify-center gap-4 mt-8">
+      <a href="#programa" class="bg-accent hover:bg-accentDim text-dark font-bold py-3 px-8 rounded-lg transition-colors font-orbitron text-xs tracking-widest">EXPLORAR PROGRAMA</a> <a href="#convocatoria" class="border border-accent/40 hover:border-accent text-accent py-3 px-8 rounded-lg transition-colors font-orbitron text-xs tracking-widest">CONVOCATORIA 2026</a>
+     </div><!-- Stats -->
+     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-16 max-w-3xl mx-auto">
+      <div class="stat-glow rounded-xl p-4 text-center hover:border-accent/60 transition-all duration-300 transform hover:scale-105">
+       <div class="font-orbitron text-2xl font-bold text-accent">
+        9
+       </div>
+       <div class="text-grayText text-xs mt-1">
+        Semestres
+       </div>
+      </div>
+      <div class="stat-glow rounded-xl p-4 text-center hover:border-accent/60 transition-all duration-300 transform hover:scale-105">
+       <div class="font-orbitron text-2xl font-bold text-accent">
+        70+
+       </div>
+       <div class="text-grayText text-xs mt-1">
+        Materias
+       </div>
+      </div>
+      <div class="stat-glow rounded-xl p-4 text-center hover:border-accent/60 transition-all duration-300 transform hover:scale-105">
+       <div class="font-orbitron text-2xl font-bold text-accent">
+        95%
+       </div>
+       <div class="text-grayText text-xs mt-1">
+        Empleabilidad
+       </div>
+      </div>
+      <div class="stat-glow rounded-xl p-4 text-center hover:border-accent/60 transition-all duration-300 transform hover:scale-105">
+       <div class="font-orbitron text-2xl font-bold text-accent">
+        RVOE
+       </div>
+       <div class="text-grayText text-xs mt-1">
+        Validez Oficial
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="glow-line w-full max-w-4xl mx-auto mt-16"></div>
+   </section><!-- UNIVERSIDAD INFO -->
+   <section id="universidad" class="py-16 px-4 sm:px-6 lg:px-8">
+   <div class="max-w-4xl mx-auto">
+  <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-8 border border-accent/20">
+    
+    <!-- ESPACIO PARA TU IMAGEN -->
+    <img 
+      src="campus.jpeg" 
+      alt="Imagen de campus"
+      class="w-full h-48 sm:h-64 object-cover"
+    >
+
+  </div>
+</div>
+     <div class="section-num mb-3">
+      // 01
+     </div>
+     <h2 class="font-orbitron text-2xl sm:text-3xl font-bold text-white mb-8">NUESTRA <span class="text-accent">UNIVERSIDAD</span></h2>
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-4">
+      <button onclick="toggleAcc('uni-about')" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+       <div class="flex items-center gap-3">
+        <div class="glow-dot"></div><span class="font-semibold text-white text-lg">Acerca de U-Tech México</span>
+       </div><i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-uni-about" style="width:20px;height:20px"></i> </button>
+      <div class="accordion-content" id="uni-about">
+       <div class="px-5 pb-5 text-grayText leading-relaxed">
+        <p class="mb-3">La Universidad U-Tech México es una institución de educación superior comprometida con la formación de profesionales altamente capacitados en el área de tecnologías de la información y las ciencias computacionales. Fundada con la visión de transformar el panorama tecnológico de México, U-Tech se posiciona como un referente de innovación educativa.</p>
+        <p>Contamos con Reconocimiento de Validez Oficial de Estudios (RVOE) otorgado por la Secretaría de Educación Pública, garantizando la calidad y validez de nuestros programas académicos a nivel nacional.</p>
+       </div>
+      </div>
+     </div>
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-4">
+      <button onclick="toggleAcc('uni-mision')" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+       <div class="flex items-center gap-3">
+        <div class="glow-dot"></div><span class="font-semibold text-white text-lg">Misión</span>
+       </div><i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-uni-mision" style="width:20px;height:20px"></i> </button>
+      <div class="accordion-content" id="uni-mision">
+       <div class="px-5 pb-5 text-grayText leading-relaxed">
+        Formar profesionales íntegros y competentes en el campo de las tecnologías de la información y sistemas computacionales, capaces de desarrollar soluciones innovadoras que contribuyan al progreso tecnológico y social de México, mediante una educación de excelencia, investigación aplicada y vinculación con el sector productivo.
+       </div>
+      </div>
+     </div>
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-4">
+      <button onclick="toggleAcc('uni-vision')" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+       <div class="flex items-center gap-3">
+        <div class="glow-dot"></div><span class="font-semibold text-white text-lg">Visión</span>
+       </div><i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-uni-vision" style="width:20px;height:20px"></i> </button>
+      <div class="accordion-content" id="uni-vision">
+       <div class="px-5 pb-5 text-grayText leading-relaxed">
+        Ser reconocida como la universidad líder en educación tecnológica en México para 2030, destacando por la calidad de sus egresados, su capacidad de innovación, y su compromiso con el desarrollo sustentable y la transformación digital del país.
+       </div>
+      </div>
+     </div>
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-4">
+      <button onclick="toggleAcc('uni-valores')" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+       <div class="flex items-center gap-3">
+        <div class="glow-dot"></div><span class="font-semibold text-white text-lg">Valores</span>
+       </div><i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-uni-valores" style="width:20px;height:20px"></i> </button>
+      <div class="accordion-content" id="uni-valores">
+       <div class="px-5 pb-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+         <div class="flex items-start gap-2"><span class="text-accent font-mono text-sm">▸</span>
+          <div><strong class="text-white">Innovación</strong><br><span class="text-grayText text-sm">Búsqueda constante de nuevas soluciones</span>
+          </div>
+         </div>
+         <div class="flex items-start gap-2"><span class="text-accent font-mono text-sm">▸</span>
+          <div><strong class="text-white">Excelencia</strong><br><span class="text-grayText text-sm">Compromiso con la calidad académica</span>
+          </div>
+         </div>
+         <div class="flex items-start gap-2"><span class="text-accent font-mono text-sm">▸</span>
+          <div><strong class="text-white">Integridad</strong><br><span class="text-grayText text-sm">Ética profesional en todo momento</span>
+          </div>
+         </div>
+         <div class="flex items-start gap-2"><span class="text-accent font-mono text-sm">▸</span>
+          <div><strong class="text-white">Colaboración</strong><br><span class="text-grayText text-sm">Trabajo en equipo multidisciplinario</span>
+          </div>
+         </div>
+         <div class="flex items-start gap-2"><span class="text-accent font-mono text-sm">▸</span>
+          <div><strong class="text-white">Responsabilidad Social</strong><br><span class="text-grayText text-sm">Impacto positivo en la comunidad</span>
+          </div>
+         </div>
+         <div class="flex items-start gap-2"><span class="text-accent font-mono text-sm">▸</span>
+          <div><strong class="text-white">Inclusión</strong><br><span class="text-grayText text-sm">Diversidad como fortaleza</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="glow-line w-full max-w-4xl mx-auto mt-12"></div>
+   </section><!-- PROGRAMA ISC -->
+   <section id="programa" class="py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+     <div class="section-num mb-3">
+      // 02
+     </div>
+     <h2 class="font-orbitron text-2xl sm:text-3xl font-bold text-white mb-8">INGENIERÍA EN <span class="text-accent">SISTEMAS COMPUTACIONALES</span></h2><!-- Image Placeholder -->
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-8 border border-accent/20">
+  
+  <img 
+    src="clases.jpeg" 
+    alt="Imagen del programa"
+    class="w-full h-48 sm:h-64 object-cover"
+  >
+
+</div>
+     </div><!-- Datos Generales -->
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-4">
+      <button onclick="toggleAcc('datos-gen')" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+       <div class="flex items-center gap-3">
+        <i data-lucide="file-text" class="acc-icon text-accent" style="width:20px;height:20px"></i> <span class="font-semibold text-white text-lg">Datos Generales del Programa</span>
+       </div><i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-datos-gen" style="width:20px;height:20px"></i> </button>
+      <div class="accordion-content" id="datos-gen">
+       <div class="px-5 pb-5">
+        <table class="w-full text-sm">
+         <tbody>
+          <tr class="border-b border-white/5">
+           <td class="py-3 text-grayText w-1/3">Nombre del Programa</td>
+           <td class="py-3 text-white font-medium">Ingeniería en Sistemas Computacionales</td>
+          </tr>
+          <tr class="border-b border-white/5">
+           <td class="py-3 text-grayText">Nivel</td>
+           <td class="py-3 text-white font-medium">Ingeniería</td>
+          </tr>
+          <tr class="border-b border-white/5">
+           <td class="py-3 text-grayText">Modalidad</td>
+           <td class="py-3 text-white font-medium">Escolarizada</td>
+          </tr>
+          <tr class="border-b border-white/5">
+           <td class="py-3 text-grayText">Duración</td>
+           <td class="py-3 text-white font-medium">9 Semestres (4.5 años)</td>
+          </tr>
+          <tr class="border-b border-white/5">
+           <td class="py-3 text-grayText">Créditos Totales</td>
+           <td class="py-3 text-white font-medium">360 créditos</td>
+          </tr>
+          <tr class="border-b border-white/5">
+           <td class="py-3 text-grayText">RVOE</td>
+           <td class="py-3 text-white font-medium">Acuerdo SEP No. ********</td>
+          </tr>
+          <tr>
+           <td class="py-3 text-grayText">Turno</td>
+           <td class="py-3 text-white font-medium">Matutino</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+     </div><!-- Objetivo -->
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-4">
+      <button onclick="toggleAcc('objetivo')" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+       <div class="flex items-center gap-3">
+        <i data-lucide="target" class="acc-icon text-accent" style="width:20px;height:20px"></i> <span class="font-semibold text-white text-lg">Objetivo del Programa</span>
+       </div><i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-objetivo" style="width:20px;height:20px"></i> </button>
+      <div class="accordion-content" id="objetivo">
+       <div class="px-5 pb-5 text-grayText leading-relaxed">
+        <p> <strong> Objetivo general del programa: </strong> </p>
+        <p class="mb-3">Formar ingenieros en sistemas computacionales con sólidas bases científicas, tecnológicas y humanísticas, capaces de diseñar y desarrollar soluciones tecnológicas innovadoras, aplicar metodologías modernas en proyectos, liderar equipos de trabajo con ética profesional y contribuir al desarrollo social y económico del país.</p>
+        <p> <strong> Objetivos Específicos </strong> </p>
+<ul class="space-y-2 ml-4">
+  
+  <li class="flex items-start gap-2">
+    <span class="text-accent mt-1">▹</span>
+    Desarrollar habilidades para el análisis, diseño e implementación de sistemas de software y hardware.
+  </li>
+
+  <li class="flex items-start gap-2">
+    <span class="text-accent mt-1">▹</span>
+    Aplicar metodologías de ingeniería de software en el desarrollo de proyectos tecnológicos.
+  </li>
+
+  <li class="flex items-start gap-2">
+    <span class="text-accent mt-1">▹</span>
+    Utilizar herramientas de inteligencia artificial y ciencia de datos para la solución de problemas complejos.
+  </li>
+
+  <li class="flex items-start gap-2">
+    <span class="text-accent mt-1">▹</span>
+    Fomentar el trabajo en equipo y el liderazgo en entornos multidisciplinarios.
+  </li>
+
+  <li class="flex items-start gap-2">
+    <span class="text-accent mt-1">▹</span>
+    Promover la ética profesional y la responsabilidad social en el ejercicio de la ingeniería.
+  </li>
+
+  <li class="flex items-start gap-2">
+    <span class="text-accent mt-1">▹</span>
+    Impulsar la innovación y el emprendimiento en el desarrollo de soluciones tecnológicas.
+  </li>
+
+  <li class="flex items-start gap-2">
+    <span class="text-accent mt-1">▹</span>
+    Contribuir al desarrollo económico y social mediante proyectos tecnológicos de impacto.
+  </li>
+
+</ul>
+       </div>
+      </div>
+     </div><!-- Perfil de Ingreso y Egreso -->
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-4">
+      <button onclick="toggleAcc('perfil')" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+       <div class="flex items-center gap-3">
+        <i data-lucide="users" class="acc-icon text-accent" style="width:20px;height:20px"></i> <span class="font-semibold text-white text-lg">Perfil de Ingreso</span>
+       </div><i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-perfil" style="width:20px;height:20px"></i> </button>
+      <div class="accordion-content" id="perfil">
+       <div class="px-5 pb-5">
+        <div class="mb-6 bg-card rounded-xl p-4 border border-white/5">
+         <h5 class="font-orbitron text-[10px] tracking-widest text-accent mb-3">REQUISITOS ACADÉMICOS</h5>
+         <ul class="text-grayText text-sm space-y-2">
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Certificado de bachillerato o equivalente (obligatorio)</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Promedio mínimo de 7.0 en educación media superior</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Aprovechamiento en materias de matemáticas y ciencias</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Disponibilidad para realizar examen de admisión</li>
+         </ul>
+        </div>
+        <div class="mb-6 bg-card rounded-xl p-4 border border-white/5">
+         <h5 class="font-orbitron text-[10px] tracking-widest text-accent mb-3">COMPETENCIAS REQUERIDAS</h5>
+         <ul class="text-grayText text-sm space-y-2">
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Sólida base en matemáticas (álgebra, geometría, trigonometría)</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Pensamiento analítico y lógico-matemático</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Capacidad demostrada de resolución de problemas</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Razonamiento abstracto y crítico</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Habilidades de análisis y síntesis</li>
+         </ul>
+        </div>
+        <div class="mb-6 bg-card rounded-xl p-4 border border-white/5">
+         <h5 class="font-orbitron text-[10px] tracking-widest text-accent mb-3">HABILIDADES Y ACTITUDES</h5>
+         <ul class="text-grayText text-sm space-y-2">
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Interés genuino por la tecnología e innovación</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Comunicación efectiva oral y escrita</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Disposición para el trabajo colaborativo en equipos</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Adaptabilidad y flexibilidad ante cambios</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Curiosidad científica y espíritu investigador</li>
+         </ul>
+        </div>
+        <div class="bg-card rounded-xl p-4 border border-white/5">
+         <h5 class="font-orbitron text-[10px] tracking-widest text-accent mb-3">CONOCIMIENTOS PREVIOS</h5>
+         <ul class="text-grayText text-sm space-y-2">
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Manejo básico de computadora y sistemas operativos</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Navegación en internet y herramientas de ofimática</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Conceptos básicos de programación (deseable)</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Inglés básico para lectura técnica</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-4">
+      <button onclick="toggleAcc('perfil-egreso')" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+       <div class="flex items-center gap-3">
+        <i data-lucide="award" class="acc-icon text-accent" style="width:20px;height:20px"></i> <span class="font-semibold text-white text-lg">Perfil de Egreso</span>
+       </div><i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-perfil-egreso" style="width:20px;height:20px"></i> </button>
+      <div class="accordion-content" id="perfil-egreso">
+       <div class="px-5 pb-5">
+        <div class="mb-6 bg-card rounded-xl p-4 border border-white/5">
+         <h5 class="font-orbitron text-[10px] tracking-widest text-accent mb-3">COMPETENCIAS TÉCNICAS</h5>
+         <ul class="text-grayText text-sm space-y-2">
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Diseñar y desarrollar sistemas de software complejos y escalables</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Administrar bases de datos y optimizar consultas SQL</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Implementar soluciones de inteligencia artificial y machine learning</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Desplegar aplicaciones en entornos cloud (AWS, Azure, Google Cloud)</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Desarrollar aplicaciones móviles nativas y multiplataforma</li>
+         </ul>
+        </div>
+        <div class="mb-6 bg-card rounded-xl p-4 border border-white/5">
+         <h5 class="font-orbitron text-[10px] tracking-widest text-accent mb-3">COMPETENCIAS EN INFRAESTRUCTURA Y SEGURIDAD</h5>
+         <ul class="text-grayText text-sm space-y-2">
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Administrar infraestructura tecnológica y servidores</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Implementar ciberseguridad y auditoría de sistemas</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Configurar y mantener redes de computadoras</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Aplicar DevOps y automatización de procesos</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Realizar análisis de vulnerabilidades y penetration testing</li>
+         </ul>
+        </div>
+        <div class="mb-6 bg-card rounded-xl p-4 border border-white/5">
+         <h5 class="font-orbitron text-[10px] tracking-widest text-accent mb-3">COMPETENCIAS PROFESIONALES Y DIRECTIVAS</h5>
+         <ul class="text-grayText text-sm space-y-2">
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Gestionar proyectos de TI con metodologías ágiles (Scrum, Kanban)</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Liderar equipos multidisciplinarios de desarrollo</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Emprender negocios tecnológicos e innovar soluciones</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Comunicar resultados técnicos a audiencias no técnicas</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Aplicar ética profesional y responsabilidad social</li>
+         </ul>
+        </div>
+        <div class="bg-card rounded-xl p-4 border border-white/5">
+         <h5 class="font-orbitron text-[10px] tracking-widest text-accent mb-3">CERTIFICACIONES Y ACREDITACIONES ESPERADAS</h5>
+         <ul class="text-grayText text-sm space-y-2">
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Obtener certificaciones en tecnologías de vanguardia (AWS, Azure, Cisco)</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Acreditación de competencias profesionales por colegio de ingenieros</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Participar en proyectos de investigación y publicaciones técnicas</li>
+          <li class="flex items-start gap-2"><span class="text-accent">▹</span>Demostrar dominio de inglés técnico nivel B2 o superior</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </div><!-- Contenidos Mínimos -->
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-4">
+      <button onclick="toggleAcc('contenidos')" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+       <div class="flex items-center gap-3">
+        <i data-lucide="book-open" class="acc-icon text-accent" style="width:20px;height:20px"></i> <span class="font-semibold text-white text-lg">Contenidos Mínimos</span>
+       </div><i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-contenidos" style="width:20px;height:20px"></i> </button>
+      <div class="accordion-content" id="contenidos">
+       <div class="px-5 pb-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+         <div class="bg-card rounded-xl p-4 border border-white/5">
+          <h5 class="font-orbitron text-[10px] tracking-widest text-accent mb-2">CIENCIAS BÁSICAS</h5>
+          <ul class="text-grayText text-sm space-y-1">
+           <li>• Cálculo Diferencial e Integral</li>
+           <li>• Álgebra Lineal</li>
+           <li>• Probabilidad y Estadística</li>
+           <li>• Física Aplicada</li>
+           <li>• Matemáticas Discretas</li>
+          </ul>
+         </div>
+         <div class="bg-card rounded-xl p-4 border border-white/5">
+          <h5 class="font-orbitron text-[10px] tracking-widest text-accent mb-2">PROGRAMACIÓN</h5>
+          <ul class="text-grayText text-sm space-y-1">
+           <li>• Fundamentos de Programación</li>
+           <li>• Programación Orientada a Objetos</li>
+           <li>• Estructura de Datos</li>
+           <li>• Desarrollo Web Full Stack</li>
+           <li>• Programación Móvil</li>
+          </ul>
+         </div>
+         <div class="bg-card rounded-xl p-4 border border-white/5">
+          <h5 class="font-orbitron text-[10px] tracking-widest text-accent mb-2">SISTEMAS E INFRAESTRUCTURA</h5>
+          <ul class="text-grayText text-sm space-y-1">
+           <li>• Sistemas Operativos</li>
+           <li>• Redes de Computadoras</li>
+           <li>• Bases de Datos</li>
+           <li>• Arquitectura de Computadoras</li>
+           <li>• Cloud Computing</li>
+          </ul>
+         </div>
+         <div class="bg-card rounded-xl p-4 border border-white/5">
+          <h5 class="font-orbitron text-[10px] tracking-widest text-accent mb-2">ESPECIALIZACIÓN</h5>
+          <ul class="text-grayText text-sm space-y-1">
+           <li>• Inteligencia Artificial</li>
+           <li>• Ciberseguridad</li>
+           <li>• Ciencia de Datos</li>
+           <li>• IoT y Sistemas Embebidos</li>
+           <li>• Ingeniería de Software</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="glow-line w-full max-w-4xl mx-auto mt-12"></div>
+   </section><!-- MAPA CURRICULAR -->
+   <section id="mapa" class="py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+     <div class="section-num mb-3">
+      // 03
+     </div>
+     <h2 class="font-orbitron text-2xl sm:text-3xl font-bold text-white mb-8">MAPA <span class="text-accent">CURRICULAR</span></h2><!-- Image Placeholder -->
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-8 border border-accent/20">
+  
+  <img 
+    src="foro.jpeg" 
+    alt="Mapa curricular"
+    class="w-full h-48 sm:h-64 object-cover"
+  >
+
+</div>
+     <div class="overflow-x-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+       <!-- Semesters -->
+       <div class="tech-card bg-surface rounded-2xl overflow-hidden">
+        <button onclick="toggleAcc('sem1')" class="accordion-trigger w-full flex items-center justify-between p-4 text-left"> <span class="font-orbitron text-sm font-bold text-accent">SEM 1</span> <i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-sem1" style="width:16px;height:16px"></i> </button>
+        <div class="accordion-content" id="sem1">
+         <ul class="px-4 pb-4 text-grayText text-sm space-y-1">
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Cálculo Diferencial</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Fundamentos de Programación</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Matemáticas Discretas</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Física I</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Comunicación Oral y Escrita</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Introducción a la Computación</li>
+         </ul>
+        </div>
+       </div>
+       <div class="tech-card bg-surface rounded-2xl overflow-hidden">
+        <button onclick="toggleAcc('sem2')" class="accordion-trigger w-full flex items-center justify-between p-4 text-left"> <span class="font-orbitron text-sm font-bold text-accent">SEM 2</span> <i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-sem2" style="width:16px;height:16px"></i> </button>
+        <div class="accordion-content" id="sem2">
+         <ul class="px-4 pb-4 text-grayText text-sm space-y-1">
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Cálculo Integral</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Programación Orientada a Objetos</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Álgebra Lineal</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Física II</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Ética Profesional</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Lógica Digital</li>
+         </ul>
+        </div>
+       </div>
+       <div class="tech-card bg-surface rounded-2xl overflow-hidden">
+        <button onclick="toggleAcc('sem3')" class="accordion-trigger w-full flex items-center justify-between p-4 text-left"> <span class="font-orbitron text-sm font-bold text-accent">SEM 3</span> <i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-sem3" style="width:16px;height:16px"></i> </button>
+        <div class="accordion-content" id="sem3">
+         <ul class="px-4 pb-4 text-grayText text-sm space-y-1">
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Estructura de Datos</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Bases de Datos I</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Probabilidad y Estadística</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Arquitectura de Computadoras</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Metodologías de Investigación</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Algoritmos Avanzados</li>
+         </ul>
+        </div>
+       </div>
+       <div class="tech-card bg-surface rounded-2xl overflow-hidden">
+        <button onclick="toggleAcc('sem4')" class="accordion-trigger w-full flex items-center justify-between p-4 text-left"> <span class="font-orbitron text-sm font-bold text-accent">SEM 4</span> <i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-sem4" style="width:16px;height:16px"></i> </button>
+        <div class="accordion-content" id="sem4">
+         <ul class="px-4 pb-4 text-grayText text-sm space-y-1">
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Sistemas Operativos</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Bases de Datos II</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Redes de Computadoras I</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Ingeniería de Software I</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Desarrollo Web Frontend</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Compiladores</li>
+         </ul>
+        </div>
+       </div>
+       <div class="tech-card bg-surface rounded-2xl overflow-hidden">
+        <button onclick="toggleAcc('sem5')" class="accordion-trigger w-full flex items-center justify-between p-4 text-left"> <span class="font-orbitron text-sm font-bold text-accent">SEM 5</span> <i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-sem5" style="width:16px;height:16px"></i> </button>
+        <div class="accordion-content" id="sem5">
+         <ul class="px-4 pb-4 text-grayText text-sm space-y-1">
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Redes de Computadoras II</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Ingeniería de Software II</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Desarrollo Web Backend</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Inteligencia Artificial I</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Administración de Proyectos</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Seguridad de Sistemas</li>
+         </ul>
+        </div>
+       </div>
+       <div class="tech-card bg-surface rounded-2xl overflow-hidden">
+        <button onclick="toggleAcc('sem6')" class="accordion-trigger w-full flex items-center justify-between p-4 text-left"> <span class="font-orbitron text-sm font-bold text-accent">SEM 6</span> <i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-sem6" style="width:16px;height:16px"></i> </button>
+        <div class="accordion-content" id="sem6">
+         <ul class="px-4 pb-4 text-grayText text-sm space-y-1">
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Cloud Computing</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Ciberseguridad</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Programación Móvil</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Inteligencia Artificial II</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Emprendimiento Tecnológico</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Protocolos de Red</li>
+         </ul>
+        </div>
+       </div>
+       <div class="tech-card bg-surface rounded-2xl overflow-hidden">
+        <button onclick="toggleAcc('sem7')" class="accordion-trigger w-full flex items-center justify-between p-4 text-left"> <span class="font-orbitron text-sm font-bold text-accent">SEM 7</span> <i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-sem7" style="width:16px;height:16px"></i> </button>
+        <div class="accordion-content" id="sem7">
+         <ul class="px-4 pb-4 text-grayText text-sm space-y-1">
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Ciencia de Datos</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>IoT y Sistemas Embebidos</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>DevOps</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Machine Learning Aplicado</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Seminario de Investigación</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Auditoría de Sistemas</li>
+         </ul>
+        </div>
+       </div>
+       <div class="tech-card bg-surface rounded-2xl overflow-hidden">
+        <button onclick="toggleAcc('sem8')" class="accordion-trigger w-full flex items-center justify-between p-4 text-left"> <span class="font-orbitron text-sm font-bold text-accent">SEM 8</span> <i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-sem8" style="width:16px;height:16px"></i> </button>
+        <div class="accordion-content" id="sem8">
+         <ul class="px-4 pb-4 text-grayText text-sm space-y-1">
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Blockchain y Tecnologías Emergentes</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Computación en la Nube Avanzada</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Visión por Computadora</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Residencia Profesional I</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Proyecto Integrador</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Gestión de Infraestructura</li>
+         </ul>
+        </div>
+       </div>
+       <div class="tech-card bg-surface rounded-2xl overflow-hidden">
+        <button onclick="toggleAcc('sem9')" class="accordion-trigger w-full flex items-center justify-between p-4 text-left"> <span class="font-orbitron text-sm font-bold text-accent">SEM 9</span> <i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-sem9" style="width:16px;height:16px"></i> </button>
+        <div class="accordion-content" id="sem9">
+         <ul class="px-4 pb-4 text-grayText text-sm space-y-1">
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Residencia Profesional II</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Servicio Social</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Tesis o Proyecto Terminal</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Certificación Profesional</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Seminario de Titulación</li>
+          <li class="flex items-start gap-2"><span class="text-accent text-xs">▹</span>Práctica Profesional Integral</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="glow-line w-full max-w-4xl mx-auto mt-12"></div>
+   </section><!-- CAMPO LABORAL -->
+   <section id="campo" class="py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+     <div class="section-num mb-3">
+      // 04
+     </div>
+     <h2 class="font-orbitron text-2xl sm:text-3xl font-bold text-white mb-8">CAMPO <span class="text-accent">LABORAL</span></h2><!-- Image Placeholder -->
+    <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-8 border border-accent/20">
+  
+  <img 
+    src="empleo.jpeg" 
+    alt="Campo laboral"
+    class="w-full h-48 sm:h-64 object-cover"
+  >
+
+</div>
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-4">
+      <button onclick="toggleAcc('campo-info')" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+       <div class="flex items-center gap-3">
+        <i data-lucide="briefcase" class="acc-icon text-accent" style="width:20px;height:20px"></i> <span class="font-semibold text-white text-lg">Áreas de Desempeño Profesional</span>
+       </div><i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-campo-info" style="width:20px;height:20px"></i> </button>
+      <div class="accordion-content" id="campo-info">
+       <div class="px-5 pb-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+         <div class="bg-card p-4 rounded-xl border border-white/5 flex items-start gap-3">
+          <i data-lucide="code" class="text-accent flex-shrink-0" style="width:18px;height:18px"></i>
+          <div><strong class="text-white text-sm">Desarrollo de Software</strong>
+           <p class="text-grayText text-xs mt-1">Aplicaciones web, móviles y de escritorio</p>
+          </div>
+         </div>
+         <div class="bg-card p-4 rounded-xl border border-white/5 flex items-start gap-3">
+          <i data-lucide="brain" class="text-accent flex-shrink-0" style="width:18px;height:18px"></i>
+          <div><strong class="text-white text-sm">Inteligencia Artificial</strong>
+           <p class="text-grayText text-xs mt-1">Machine learning y procesamiento de datos</p>
+          </div>
+         </div>
+         <div class="bg-card p-4 rounded-xl border border-white/5 flex items-start gap-3">
+          <i data-lucide="shield" class="text-accent flex-shrink-0" style="width:18px;height:18px"></i>
+          <div><strong class="text-white text-sm">Ciberseguridad</strong>
+           <p class="text-grayText text-xs mt-1">Protección de sistemas y auditoría</p>
+          </div>
+         </div>
+         <div class="bg-card p-4 rounded-xl border border-white/5 flex items-start gap-3">
+          <i data-lucide="cloud" class="text-accent flex-shrink-0" style="width:18px;height:18px"></i>
+          <div><strong class="text-white text-sm">Cloud &amp; DevOps</strong>
+           <p class="text-grayText text-xs mt-1">Infraestructura y despliegue continuo</p>
+          </div>
+         </div>
+         <div class="bg-card p-4 rounded-xl border border-white/5 flex items-start gap-3">
+          <i data-lucide="database" class="text-accent flex-shrink-0" style="width:18px;height:18px"></i>
+          <div><strong class="text-white text-sm">Ciencia de Datos</strong>
+           <p class="text-grayText text-xs mt-1">Análisis, visualización y Big Data</p>
+          </div>
+         </div>
+         <div class="bg-card p-4 rounded-xl border border-white/5 flex items-start gap-3">
+          <i data-lucide="rocket" class="text-accent flex-shrink-0" style="width:18px;height:18px"></i>
+          <div><strong class="text-white text-sm">Emprendimiento Tech</strong>
+           <p class="text-grayText text-xs mt-1">Startups y consultoría tecnológica</p>
+          </div>
+         </div>
+        </div>
+        <div class="mt-5 bg-card p-4 rounded-xl border border-accent/20">
+         <p class="text-sm text-grayText"><span class="text-accent font-bold">Salario promedio:</span> $18,000 - $45,000 MXN mensuales al egreso, con potencial de crecimiento superior a $80,000 MXN con experiencia y especializaciones.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="glow-line w-full max-w-4xl mx-auto mt-12"></div>
+   </section><!-- CONVOCATORIA -->
+   <section id="convocatoria" class="py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+     <div class="section-num mb-3">
+      // 05
+     </div>
+     <h2 class="font-orbitron text-2xl sm:text-3xl font-bold text-white mb-8"><span class="text-accent">CONVOCATORIA</span> 2026</h2><!-- Image Placeholder -->
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-8 border border-accent/20">
+  
+  <img 
+    src="alumnos.jpeg" 
+    alt="Admisión"
+    class="w-full h-48 sm:h-64 object-cover"
+  >
+
+</div>
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-4">
+      <button onclick="toggleAcc('convocatoria-info')" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+       <div class="flex items-center gap-3">
+        <i data-lucide="calendar" class="acc-icon text-accent" style="width:20px;height:20px"></i> <span class="font-semibold text-white text-lg">Proceso de Admisión</span>
+       </div><i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-convocatoria-info" style="width:20px;height:20px"></i> </button>
+      <div class="accordion-content" id="convocatoria-info">
+       <div class="px-5 pb-5">
+        <div class="space-y-4">
+         <div class="flex items-start gap-4">
+          <div class="bg-accent/10 rounded-lg p-2 flex-shrink-0"><span class="font-orbitron text-accent text-xs font-bold">01</span>
+          </div>
+          <div><strong class="text-white">Registro en Línea</strong>
+           <p class="text-grayText text-sm">Del 15 de enero al 30 de junio de 2026. Completa tu solicitud en el portal de admisiones.</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4">
+          <div class="bg-accent/10 rounded-lg p-2 flex-shrink-0"><span class="font-orbitron text-accent text-xs font-bold">02</span>
+          </div>
+          <div><strong class="text-white">Examen de Admisión</strong>
+           <p class="text-grayText text-sm">Evaluación de conocimientos generales, matemáticas y razonamiento lógico.</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4">
+          <div class="bg-accent/10 rounded-lg p-2 flex-shrink-0"><span class="font-orbitron text-accent text-xs font-bold">03</span>
+          </div>
+          <div><strong class="text-white">Entrevista</strong>
+           <p class="text-grayText text-sm">Entrevista con el comité de admisión para evaluar intereses y vocación.</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4">
+          <div class="bg-accent/10 rounded-lg p-2 flex-shrink-0"><span class="font-orbitron text-accent text-xs font-bold">04</span>
+          </div>
+          <div><strong class="text-white">Publicación de Resultados</strong>
+           <p class="text-grayText text-sm">Resultados disponibles en el portal y por correo electrónico.</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4">
+          <div class="bg-accent/10 rounded-lg p-2 flex-shrink-0"><span class="font-orbitron text-accent text-xs font-bold">05</span>
+          </div>
+          <div><strong class="text-white">Inscripción</strong>
+           <p class="text-grayText text-sm">Entrega de documentos y formalización de inscripción. Inicio de clases: agosto 2026.</p>
+          </div>
+         </div>
+        </div>
+        <div class="mt-5 bg-card p-4 rounded-xl border border-white/5">
+         <h5 class="font-orbitron text-[10px] tracking-widest text-accent mb-2">DOCUMENTOS REQUERIDOS</h5>
+         <ul class="text-grayText text-sm space-y-1">
+          <li>• Certificado de bachillerato (original y copia)</li>
+          <li>• Acta de nacimiento (original y copia)</li>
+          <li>• CURP</li>
+          <li>• 4 fotografías tamaño infantil</li>
+          <li>• Comprobante de domicilio</li>
+          <li>• Comprobante de pago de ficha</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden">
+      <button onclick="toggleAcc('becas')" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+       <div class="flex items-center gap-3">
+        <i data-lucide="award" class="acc-icon text-accent" style="width:20px;height:20px"></i> <span class="font-semibold text-white text-lg">Becas y Apoyos</span>
+       </div><i data-lucide="chevron-down" class="acc-chevron acc-icon text-grayText" id="chevron-becas" style="width:20px;height:20px"></i> </button>
+      <div class="accordion-content" id="becas">
+       <div class="px-5 pb-5 text-grayText leading-relaxed">
+        <p class="mb-3">U-Tech México ofrece diversas opciones de apoyo financiero:</p>
+        <ul class="space-y-2">
+         <li class="flex items-start gap-2"><span class="text-accent">▹</span><strong class="text-white">Beca Excelencia Académica:</strong> Hasta 50% de descuento para promedios superiores a 9.0</li>
+         <li class="flex items-start gap-2"><span class="text-accent">▹</span><strong class="text-white">Beca Deportiva:</strong> 30% de descuento para atletas de alto rendimiento</li>
+         <li class="flex items-start gap-2"><span class="text-accent">▹</span><strong class="text-white">Beca Socioeconómica:</strong> Apoyo según estudio socioeconómico</li>
+         <li class="flex items-start gap-2"><span class="text-accent">▹</span><strong class="text-white">Convenios empresariales:</strong> Descuentos para hijos de empleados de empresas aliadas</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="glow-line w-full max-w-4xl mx-auto mt-12"></div>
+   </section><!-- CONTACTO / FUNDADOR -->
+   <section id="contacto" class="py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+     <div class="section-num mb-3">
+      // 06
+     </div>
+     <h2 class="font-orbitron text-2xl sm:text-3xl font-bold text-white mb-8">CONTACTO Y <span class="text-accent">FUNDADOR</span></h2><!-- Image Placeholder Founder -->
+     <div class="tech-card bg-surface rounded-2xl overflow-hidden mb-8 border border-accent/20">
+      <img src="rector.jpeg" 
+     alt="Fundador" 
+     class="w-full h-48 sm:h-64 object-cover rounded-t-2xl">
+     </div>
+    
+      <!-- Fundador -->
+      <div class="tech-card bg-surface rounded-2xl p-6">
+       <div class="flex items-center gap-3 mb-4">
+       <div class="w-14 h-14 rounded-full bg-card border-2 border-accent/40 flex items-center justify-center overflow-hidden">
+  <img src="yo.jpeg" 
+       alt="Fundador" 
+       class="w-full h-full object-cover">
+</div>
+        <div>
+         <h3 id="founder-name" class="font-orbitron text-white text-sm font-bold">Lic. Yazmín Mayorga Ramírez</h3>
+         <p class="text-accent text-xs font-mono">Fundador y Rector</p>
+        </div>
+       </div>
+       <p class="text-grayText text-sm mb-4 leading-relaxed">
+
+Licenciada en Pedagogía, líder educativa con visión innovadora enfocada en la integración de la tecnología en la formación académica.
+
+Como Rectora, impulsa una educación de calidad, promoviendo el desarrollo integral, la innovación y la preparación de profesionales capaces de enfrentar los retos del entorno digital.
+</p>
+<ul >
+         <li class="text-grayText text-sm mb-4 leading-relaxed"><span class="text-accent">▹</span><strong class="text-white">Su misión:</strong> formar líderes comprometidos con el desarrollo tecnológico y social de México.</li>
+</ul>
+<div class="space-y-3 mt-4">
+  <!-- Email -->
+  <div class="flex items-center gap-2 text-sm">
+    <i data-lucide="mail" class="text-accent" style="width:16px;height:16px"></i>
+    <span id="founder-email" class="text-grayText">📧   yazmayorga3@gmail.com</span>
+  </div>
+
+  <!-- Teléfono -->
+  <div class="flex items-center gap-2 text-sm">
+    <i data-lucide="phone" class="text-accent" style="width:16px;height:16px"></i>
+    <span id="founder-phone" class="text-grayText">📞  +52 441 204 2198</span>
+  </div>
+
+  <!-- Ubicación -->
+  <div class="flex items-center gap-2 text-sm">
+    <i data-lucide="map-pin" class="text-accent" style="width:16px;height:16px"></i>
+    <span class="text-grayText">📍 Querétaro, México</span>
+  </div>
+
+</div>
+     </div>
+    </div>
+   </section><!-- FOOTER -->
+   <footer class="border-t border-white/5 py-8 px-4 sm:px-6 lg:px-8 bg-dark">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+     <div class="flex items-center gap-2">
+      <div class="w-8 h-8 border border-accent/40 rounded-md flex items-center justify-center">
+       <span class="font-orbitron text-accent text-[8px] font-bold">UT</span>
+      </div><span class="text-grayText text-xs">© 2026 Universidad U-Tech México. Todos los derechos reservados.</span>
+     </div>
+     <div class="flex items-center gap-4">
+      <span class="text-grayText text-xs font-mono">RVOE SEP</span>
+      <div class="glow-dot" style="width:4px;height:4px"></div><span class="text-grayText text-xs font-mono">ISC-2026</span>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+// Accordion toggle
+function toggleAcc(id) {
+  const el = document.getElementById(id);
+  const chevron = document.getElementById('chevron-' + id);
+  el.classList.toggle('open');
+  if (chevron) chevron.classList.toggle('rotated');
+}
+
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+const closeMenu = document.getElementById('close-menu');
+const overlay = document.getElementById('menu-overlay');
+
+function openMobile() { mobileMenu.classList.add('open'); overlay.classList.remove('hidden'); }
+function closeMobile() { mobileMenu.classList.remove('open'); overlay.classList.add('hidden'); }
+
+hamburger.addEventListener('click', openMobile);
+closeMenu.addEventListener('click', closeMobile);
+overlay.addEventListener('click', closeMobile);
+
+document.querySelectorAll('.mobile-nav-link').forEach(link => {
+  link.addEventListener('click', closeMobile);
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('fade-up');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+// Element SDK
+const defaultConfig = {
+  university_name: 'Universidad U-Tech México',
+  hero_subtitle: 'Ingeniería en Sistemas Computacionales',
+  founder_name: 'Ing. Carlos Méndez Rivera',
+  founder_email: 'cmendez@utech.edu.mx',
+  founder_phone: '+52 55 1234 5678',
+  background_color: '#0a0a0f',
+  surface_color: '#14141f',
+  text_color: '#c8c8d8',
+  accent_color: '#00d4ff',
+  secondary_action_color: '#8a8a9a',
+  font_family: 'Rajdhani',
+  font_size: 16
+};
+
+function applyConfig(config) {
+  const c = { ...defaultConfig, ...config };
+
+  // Text
+  document.getElementById('hero-title').innerHTML = c.university_name.replace('U-Tech México', '<br><span class="text-accent">U-TECH MÉXICO</span>').replace('Universidad', 'UNIVERSIDAD');
+  document.getElementById('hero-sub').textContent = c.hero_subtitle;
+  document.getElementById('founder-name').textContent = c.founder_name;
+  document.getElementById('founder-email').textContent = c.founder_email;
+  document.getElementById('founder-phone').textContent = c.founder_phone;
+
+  // Colors
+  const root = document.documentElement;
+  document.body.style.background = c.background_color;
+  document.getElementById('app-wrapper').style.background = c.background_color;
+  document.querySelectorAll('.bg-surface, .tech-card').forEach(el => el.style.backgroundColor = c.surface_color);
+  document.querySelectorAll('.bg-card').forEach(el => el.style.backgroundColor = c.surface_color);
+  document.body.style.color = c.text_color;
+
+  // Accent
+  document.querySelectorAll('.text-accent').forEach(el => el.style.color = c.accent_color);
+  document.querySelectorAll('.glow-dot').forEach(el => {
+    el.style.background = c.accent_color;
+    el.style.boxShadow = `0 0 10px ${c.accent_color}`;
+  });
+  document.querySelectorAll('.glow-line').forEach(el => {
+    el.style.background = `linear-gradient(90deg, transparent, ${c.accent_color}, transparent)`;
+  });
+
+  // Font
+  const font = c.font_family || defaultConfig.font_family;
+  const stack = `${font}, Arial, sans-serif`;
+  document.body.style.fontFamily = stack;
+
+  // Font size
+  const base = c.font_size || defaultConfig.font_size;
+  document.body.style.fontSize = base + 'px';
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => applyConfig(config),
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }},
+      { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }},
+      { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }},
+      { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }},
+      { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); }}
+    ],
+    borderables: [],
+    fontEditable: {
+      get: () => config.font_family || defaultConfig.font_family,
+      set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+    },
+    fontSizeable: {
+      get: () => config.font_size || defaultConfig.font_size,
+      set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+    }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ['university_name', config.university_name || defaultConfig.university_name],
+    ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+    ['founder_name', config.founder_name || defaultConfig.founder_name],
+    ['founder_email', config.founder_email || defaultConfig.founder_email],
+    ['founder_phone', config.founder_phone || defaultConfig.founder_phone]
+  ])
+});
+
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ebc416fd3f8c0e8',t:'MTc3NjEwMjAyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
